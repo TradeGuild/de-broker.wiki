@@ -26,7 +26,7 @@ Return at most `max` transactions involving optional parameters `currency`, and 
 
 ### Get Quote
 
-Anyone should be able to get a Quote to convert one asset to another by sending some basic info to de-broker by an unauthenticated GET request.
+Anyone should be able to get a Quote to convert one asset to another by sending some basic info to de-broker by an unauthenticated POST request.
 
 1. User formulates QuoteRequest, including amount (either in or out), currencies, and destination address.
 2. Broker responds with Quote, including payment address and amount to pay
