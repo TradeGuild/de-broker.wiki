@@ -10,13 +10,13 @@ This API currently uses no authentication. If authentication is needed, `bitjws`
 
 ### Get Rates
 
-path: `/rates/{market}`
+GET: `/rates/{market}`
 
 Get the exchange rates (buy, sell, index) for the specified market pair.
 
 ### Get Network
 
-path: `/network/{network}`
+GET: `/network/{network}`
 
 Get information about the broker's support for a transaction network. Information provided: supported/not, miner fee, minimum transaction, maximum deposit, maximum withdrawal.
 
