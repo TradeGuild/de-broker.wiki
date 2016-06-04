@@ -2,6 +2,10 @@
 
 The de-broker service is only accessible via API, and so everything "functional" about it can be described as part of the API. Therefore this functional spec is more like an API spec.
 
+This API will be documented using Swagger. This will allow for automatically generated, interactive documentation, as well as self-programming clients.
+
+This API currently uses no authentication. If authentication is needed, `bitjws` will be used.
+
 ## Public Information
 
 ### Get Rates
@@ -16,15 +20,35 @@ path: `/network/{network}`
 
 Get information about the broker's support for a transaction network. Information provided: supported/not, miner fee, minimum transaction, maximum deposit, maximum withdrawal.
 
-### History
+### Quote Information
 
-path: `/history/{max}/{currency}/{address}`
+GET: `/quote/{max}/{currency}/{address}`
 
-Return at most `max` transactions involving optional parameters `currency`, and `address` in descending chronological order. All de-broker transactions are returned, and this is a publicly accessible endpoint.
+Return at most `max` quotes involving optional parameters `currency`, and `address` in descending chronological order.
+
+All de-broker quotes are searchable, and this is a publicly accessible endpoint.
+
+### Payment Address Information
+
+GET: `/payaddress/{address}`
+
+Return the payment address specified. Response will include: amount received, state (unconfirmed, confirmed), the Quote, and the Payment (if it exists). Use this to check if de-broker has received your payment yet.
+
+All de-broker addresses are searchable, and this is a publicly accessible endpoint.
+
+### Payment History
+
+GET: `/payment/{max}/{currency}/{address}`
+
+Return at most `max` payments involving optional parameters `currency`, and `address` in descending chronological order.
+
+All de-broker payments are returned, and this is a publicly accessible endpoint.
 
 ## Actions
 
-### Get Quote
+### Create Quote
+
+POST: `/quote/`
 
 Anyone should be able to get a Quote to convert one asset to another by sending some basic info to de-broker by an unauthenticated POST request.
 
